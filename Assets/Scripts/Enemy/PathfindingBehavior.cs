@@ -87,7 +87,7 @@ public class PathfindingBehavior : MonoBehaviour
         }
 
 
-        return new();
+        return null;
     }
 
 

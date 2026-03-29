@@ -26,6 +26,15 @@ public class PlayerShipManager : MonoBehaviour
         }
         shipController = GetComponent<ShipController>();
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.CompareTag("Terrain"))
+        {
+            Debug.Log("Collided with terrain");
+            shipController.StopPlayer();
+        }
+    }
     private void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("GridPoint"))

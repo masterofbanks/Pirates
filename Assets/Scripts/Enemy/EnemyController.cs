@@ -29,7 +29,7 @@ public class EnemyController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(Path.Count > 0)
+        if(Path != null && Path.Count > 0)
         {
             NextCell = Path[0].GetComponent<CellStats>();
             MoveToNextCell(NextCell.transform);

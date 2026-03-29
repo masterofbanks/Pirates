@@ -227,4 +227,9 @@ public class ShipController : MonoBehaviour
         yield return new WaitForSeconds(boostDuration);
         _movementSpeed = NormalMovementSpeed;
     }
+
+    public void StopPlayer()
+    {
+        _rigidbody.linearVelocity = Vector3.zero;   
+    }
 }
