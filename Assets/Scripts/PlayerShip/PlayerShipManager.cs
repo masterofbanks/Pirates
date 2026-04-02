@@ -39,8 +39,14 @@ public class PlayerShipManager : MonoBehaviour
     {
         if(other.CompareTag("GridPoint"))
         {
-            shipController.CurrentCell = other.gameObject.GetComponent<CellStats>();
-            shipController.TestForNewDirection(other.transform.position);   
+            CellStats cell = other.gameObject.GetComponent<CellStats>();
+            shipController.CurrentCell = cell;
+            shipController.TestForNewDirection(other.transform.position); 
+            if(cell.exitCell != null)
+            {
+                Debug.Log("Trying to move player to exit cell");
+                shipController.MovePlayer(cell.exitCell.gameObject.transform.position);
+            }
         }
 
         else if (other.CompareTag("Item"))

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 121b84c2633ac1d448251375cda80df0, type: 3}
   m_Name: GridAsset
   m_EditorClassIdentifier: Assembly-CSharp::GenerateGrid
-  NumRows: 20
+  NumRows: 22
   NumCols: 13
   Origin: {x: 0, y: 0, z: 0}
   SpacingDistance: 3.5

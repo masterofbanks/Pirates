@@ -9,6 +9,11 @@ public class PathfindingBehavior : MonoBehaviour
 
     public void UpdateLine(List<Transform> path)
     {
+        if(path == null)
+        {
+            Line.positionCount = 0;
+            return;
+        }
         Line.positionCount = path.Count;
         for (int i = 0; i < path.Count; i++)
         {
@@ -31,10 +36,10 @@ public class PathfindingBehavior : MonoBehaviour
         openList.Add(start); // Add the start node
 
 
-        /*//add cell behind to closed set  
-        Tuple<int, int> currentCoordinates = start.GetCellCoords();
-        Tuple<int, int> behindDirection = new Tuple<int, int>(CurrentMovementDirection.Item2 * -1, CurrentMovementDirection.Item1 * -1);
-        Tuple<int, int> behindCoordinates = GridScript.AddTuples(currentCoordinates, behindDirection);*/
+        //add cell behind to closed set  
+        /*Tuple<int, int> currentCoordinates = start.GetCellCoords();
+        Tuple<int, int> behindDirection = new Tuple<int, int>(currentMovementDirection.Item2 * -1, currentMovementDirection.Item1 * -1);
+        Tuple<int, int> behindCoordinates = EntityGrid.Instance.AddCoords(currentCoordinates, behindDirection);*/
 
         CellStats currentNode = null;
 

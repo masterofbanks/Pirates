@@ -232,4 +232,9 @@ public class ShipController : MonoBehaviour
     {
         _rigidbody.linearVelocity = Vector3.zero;   
     }
+
+    public void MovePlayer(Vector3 position)
+    {
+        _rigidbody.MovePosition(position);
+    }
 }

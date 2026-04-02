@@ -45,10 +45,6 @@ public class EntityGrid : MonoBehaviour
 
     }
 
-    private void Start()
-    {
-        
-    }
 
     public bool IsValidCoordinate(int rowCoord, int colCoord)
     {
@@ -80,7 +76,12 @@ public class EntityGrid : MonoBehaviour
         return new Tuple<int, int>(firstCoord.Item1 + secondCoord.Item1, firstCoord.Item2 + secondCoord.Item2);
     }
 
-    public List<CellStats> GetNeighborsOfCell(CellStats cell)
+    public Tuple<int, int> SubtractCoords(Tuple<int, int> firstCoord, Tuple<int, int> secondCoord)
+    {
+        return new Tuple<int, int>(firstCoord.Item1 - secondCoord.Item1, firstCoord.Item2 - secondCoord.Item2);
+    }
+
+    public List<CellStats> GetNeighborsOfCell(CellStats cell) 
     {
         Tuple<int, int> coordinatesOfCell = cell.GetCellCoords();
         if (!IsValidCoordinate(coordinatesOfCell.Item1, coordinatesOfCell.Item2))
@@ -102,20 +103,14 @@ public class EntityGrid : MonoBehaviour
         {
             dxdySet.Remove(backwardsMoveDirection);
         }*/
-        string debugStatement = "";
         foreach (Tuple<int, int> dxdyCoord in dxdySet)
         {
             Tuple<int, int> prospectiveCoordinate = AddCoords(dxdyCoord, coordinatesOfCell);
             if (IsValidCoordinate(prospectiveCoordinate.Item1, prospectiveCoordinate.Item2))
             {
                 answer.Add(GetCellStats(prospectiveCoordinate.Item1, prospectiveCoordinate.Item2));
-                debugStatement += $"{prospectiveCoordinate.Item1}, {prospectiveCoordinate.Item2}";
             }
 
-            else
-            {
-                //Debug.Log($"{prospectiveCoordinate.Item1}, {prospectiveCoordinate.Item2}");
-            }
         }
 
 
@@ -124,7 +119,6 @@ public class EntityGrid : MonoBehaviour
             answer.Add(cell.exitCell);
         }
 
-        //Debug.Log(debugStatement);
         return answer;
     }
 
